@@ -1,0 +1,12 @@
+
+**Research question.** How well can a player’s prior statistics, their team’s quarterback performance, and their team’s offensive-line performance jointly predict that player’s PPR fantasy points in the next NFL week? I will also test how much QB and offensive line information improves accuracy beyond player statistics alone.
+
+**Data and temporal unit.** Each observation will be one RB, WR, or TE in one NFL regular-season week from 2018–2025. The target is that player’s PPR points **conditional on playing**. I will use [nflverse weekly player statistics and play-by-play dataLinks to an external site.](https://github.com/nflverse/nflverse-data) to construct prior player production, QB passing measures, and team-level offensive-line proxies. Sacks allowed per dropback will represent pass protection; I will assess whether a defensible run-blocking proxy is available for RBs. These are team performance measures, not individual lineman grades.
+
+**Forecast origin and horizon.** I will forecast week t after week t-1 is complete and before the player’s week t game. The horizon is **one NFL week**.
+
+**Evaluation design and models.** I plan to train on 2018–2022, select model settings using 2023, and reserve 2024–2025 for final testing. The baseline will be the player’s average PPR points over their previous three played games. I will fit **ridge regression and boosted-tree regression**, each first with player features alone and then with QB and line features added separately and together. All versions will be evaluated on the same eligible player-weeks using mean absolute error, reported overall and by position and season. This feature-group comparison is the main analysis.
+
+**Temporal leakage prevention.** Every player, QB, and team measure will be calculated only from games completed before the forecast origin. No week t box score, QB result, sack rate, or revised season total will enter a week t prediction. Preprocessing and tuning will use training and validation seasons only. I will document how QB changes, byes, missing data, and player transfers are handled before examining test results.
+
+The study tests **predictive value**, not whether QB or line performance causes a player’s points. It also does not forecast whether a player will be active.

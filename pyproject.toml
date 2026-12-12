@@ -1,0 +1,16 @@
+[project]
+name = "ese4380-checkpoint"
+version = "0.1.0"
+description = "Leakage-audited NFL fantasy forecasting baseline"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pandas==3.0.6", "numpy==2.5.3", "pyarrow==25.0.1", "scikit-learn==1.9.1", "matplotlib==3.11.2"]
+
+[dependency-groups]
+dev = ["pytest==9.1.1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.uv]
+constraint-dependencies = ["pluggy==1.6.0", "iniconfig==2.3.0"]

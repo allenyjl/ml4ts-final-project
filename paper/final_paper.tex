@@ -1,0 +1,168 @@
+\documentclass[10pt,letterpaper]{article}
+\makeatletter
+\IfFileExists{neurips_2026.sty}{%
+  \usepackage[preprint,nonatbib]{neurips_2026}%
+}{%
+  \usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in]{geometry}
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+  \usepackage{titlesec}
+  \titleformat{\section}{\normalsize\bfseries}{\thesection}{0.6em}{}
+  \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+  \titlespacing*{\section}{0pt}{10pt}{4pt}
+  \titlespacing*{\subsection}{0pt}{7pt}{3pt}
+  \renewcommand{\maketitle}{\par\noindent\rule{\linewidth}{2pt}\par
+    \begin{center}{\Large\bfseries\@title\par}\end{center}%
+    \noindent\rule{\linewidth}{0.6pt}\par
+    \begin{center}\@author\end{center}}
+}
+\makeatother
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Next-Week NFL Fantasy Forecasting with Player and Team History},pdfauthor={Allen Liu}}
+\title{Next-Week NFL Fantasy Forecasting\\with Player and Team History}
+\author{\textbf{Allen Liu} \\ ESE 4380, University of Pennsylvania}
+\date{}
+
+\begin{document}
+\maketitle
+\InputIfFileExists{video_link.tex}{}{}
+
+\begin{abstract}
+Can recent team performance improve next-week NFL fantasy forecasts beyond a player's own recent production? I forecast weekly fantasy points under point-per-reception (PPR) scoring for running backs, wide receivers, and tight ends conditional on playing, then compare a three-game average with four ridge models. Models are fit on 2018--2022, tuned on 2023, and held fixed for 2024--2025. Across 6,424 common holdout cases, player-only ridge lowers mean absolute error (MAE) from 4.9770 to 4.8422 PPR points. Adding recent team passing lowers MAE by another 0.0033 points, compared with 0.0163 in 2023. Adding team sack rate gives no overall holdout improvement. These small holdout team-feature differences are descriptive. All estimates condition on the player playing and having a complete recent history. The models do not forecast availability, and only 37.5\% of assembled tight end appearances qualify in 2023. The findings support player-history modeling for this sample and show limited incremental value for the two team measures tested.
+\end{abstract}
+
+\begin{center}\fbox{\parbox{0.96\linewidth}{\small\textbf{Scope of the estimates.} Every forecast and error in this paper conditions on (i) the player playing in the target week and (ii) known PPR scores for the player's three most recent same-season games. The models do not forecast availability, such as injuries, inactive designations, or benchings, and should not be used alone to judge whether a player will play. Coverage is especially limited for tight ends: 37.5\% of assembled 2023 TE appearances are scored, compared with 58.4\% for RBs and 55.9\% for WRs. Holdout gains from team features (0.0033 PPR points for passing, none for sack rate) are descriptive point estimates with no holdout uncertainty intervals.}}\end{center}
+
+\section{Introduction and research question}
+Fantasy football decisions often require choosing among players before kickoff. Recent production summarizes a player's workload and scoring, while recent passing may reveal offensive conditions that affect opportunities in the next game. A team sack rate may also contain information about how often passing plays end before the ball is thrown. The question is whether lagged team passing and sack rate reduce next-week PPR forecast error beyond recent player statistics. Holding the model family and scored cases fixed makes the comparison interpretable as the incremental predictive value of these particular features.
+
+\section{Related work}
+Simple forecasting benchmarks help quantify how much accuracy a more elaborate method adds. Hyndman and Athanasopoulos~\cite{fpp} describe benchmark comparisons and evaluating forecasts at successive origins using only earlier observations. Here the origins advance weekly, while the trained coefficients remain fixed. Ridge regression~\cite{ridge} is a natural benchmark when related workload and production variables can be collinear. Football studies such as nflWAR~\cite{nflwar} use public play-by-play to evaluate offensive player performance. This study instead forecasts future fantasy points at the player-week level and tests whether low-cost team aggregates add information beyond player history.
+
+\section{Data and prediction task}
+The inputs are nflverse weekly player statistics and schedules, Pro Football Reference snap counts distributed by nflverse, and the DynastyProcess crosswalk between player identifiers~\cite{nflverse,snaps,schedules,ids}. The development period (2018--2023) contains 35,418 mapped RB, WR, and TE appearances. An appearance is a regular-season player-week with at least one offensive, defensive, or special-teams snap. The outcome is the source's weekly PPR score, with one point per reception and yardage, touchdown, turnover, and conversion terms defined in nflfastR~\cite{scoring}. Appendix~\ref{app:checks} gives a scoring check.
+
+\subsection{Eligibility and forecast timing}
+A player-week is scored when it has an observed target and PPR is known for the player's three most recent same-season appearances. A bye or missed game adds no row. Matched zero-point outcomes count as observations. An appearance without a matching statistics record stays in the played-game sequence with an unknown outcome. It can make later histories ineligible. The eligibility rule uses actual participation and target observability after the fact. The forecast uses past inputs, and the measured errors apply to the complete-record subset of participants.
+
+For week $t$, the forecast origin is 18:00 UTC on the day after the previous NFL week's last completed game's date in U.S. Eastern time. The pipeline requires source-game kickoffs before the origin and the target kickoff after it. Features use earlier NFL weeks. Player histories reset at season boundaries and carry across transfers. The last observed team and position determine context and encoding. For example, Christian McCaffrey's 2023 Week 10 forecast used Weeks 6--8 after a Week 9 bye. His scores of 14.2, 22.6, and 29.8 averaged 22.2 PPR points before his Week 10 kickoff. The observed 20.2 was used for scoring.
+
+\section{Methods}
+\textbf{Recent-average baseline.} For player $i$ and week $t$, define $h_j(i,t)$ as the $j$th most recent same-season played game. The baseline predicts $\hat y_{i,t}=\tfrac{1}{3}\sum_{j=1}^3 y_{i,h_j(i,t)}$.
+
+\textbf{Player ridge.} One pooled model uses the same PPR average and three-game means for carries, targets, receptions, rushing yards, and receiving yards, along with the prior appearance's position. Ridge minimizes squared training error plus $\alpha\|\beta\|_2^2$, with an unpenalized intercept. Numeric preprocessing uses median imputation and standardization fit on training rows. Position is one-hot encoded.
+
+\textbf{Team passing and sack-rate ablations.} The passing variant adds team passing yards and touchdowns per attempt over up to three prior same-season team games. Each rate is a ratio of sums across all passers, with indicators for missing rates and short histories. The sack-rate variant adds sacks suffered divided by attempts plus sacks, summed across all passers over up to three prior scheduled team games. The denominator excludes scrambles. Missing team-game counts can make the rate unavailable and subject to training-median imputation. The combined model adds both groups. The historical San Francisco count used for the Week 10 example was six sacks and 88 attempts, giving $6/(88+6)=6.38\%$~\cite{purdy}. The target-game quarterback and team are absent from the predictors.
+
+\section{Experimental setup}
+The chronological split uses 14,666 eligible training cases in 2018--2022, 3,164 validation cases in 2023, and 6,424 holdout cases in 2024--2025 (3,181 and 3,243). Each ridge feature set selected $\alpha$ from $\{0.1,1,10,100\}$ using overall validation MAE. All four selected 0.1, the smallest grid value, so the fitted models are close to unpenalized least squares and the comparisons reflect the features rather than shrinkage. Features update with newly completed games and the training fits and preprocessing remain fixed during validation and test. The configuration and development artifacts were frozen before holdout data acquisition.
+
+Every model scores the same player-week keys within each split. The main metric is $\mathrm{MAE}=N^{-1}\sum_{i,t}|y_{i,t}-\hat y_{i,t}|$, in PPR points. Pooled MAE weights each case equally. For paired validation gains, I average the per-case absolute error of the reference model minus that of the added-feature model. I use 10,000 circular resamples of three consecutive weeks and check sensitivity to resampling whole games and team-games. The intervals use percentile endpoints and hold selected predictions fixed.
+
+\section{Results}
+\subsection{Matched validation and holdout comparisons}
+\begin{table}[htb]
+\centering
+\caption{Overall MAE in PPR points on common cases. Lower values indicate better forecasts. The last four rows are ridge models.}
+\small
+\input{overall_table.tex}
+\label{tab:mae}
+\end{table}
+
+The player-only model improves on the simple average by 0.1270 PPR points in validation and 0.1348 on the pooled holdout. Team passing adds 0.0163 points of improvement in validation (0.34\% of player-ridge MAE). The pooled holdout gain falls to 0.0033 points (0.07\%), with gains of 0.0047 in 2024 and 0.0020 in 2025. On pooled test cases, passing improves wide receiver MAE by 0.0067 and running back MAE by 0.0014. Tight end MAE increases by 0.0020. Adding sack rate to player-only ridge raises overall holdout MAE by 0.0001, and adding it after passing raises MAE by 0.0012. These holdout team-feature differences are descriptive: they are single point estimates on one frozen sample, they have no holdout intervals, and they are smaller than the validation uncertainty below. Appendix~\ref{app:tables} gives errors by position and season.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\linewidth]{validation_intervals.pdf}
+\caption{Paired gain from adding team passing to player ridge. Validation intervals show the 95\% percentile range under three resampling schemes. Holdout diamonds show descriptive gains. Positive values favor adding passing.}
+\label{fig:gain}
+\end{figure}
+
+\subsection{Validation uncertainty}
+The primary interval for the passing gain is $[0.00978, 0.02219]$ PPR points. Whole-game and team-game estimates use 224 and 448 clusters and give wider intervals with positive lower bounds (Figure~\ref{fig:gain}). The three-week blocks span just 15 validation weeks. Players and rolling histories recur over time, and game-based resampling can split repeated players across clusters. The intervals also condition on settings selected on 2023. The small absolute effect matters more for practical use than the sign of the validation interval. The sack-rate contrasts are near zero under all three resampling schemes (Table~\ref{tab:intervals}).
+
+\subsection{Source mismatch audit and coverage}
+In 2018--2023, 5,743 snap appearances lacked matching statistics and 486 RB/WR/TE statistics rows fell outside the assembled snap universe. I sampled up to two records per season, position, and mismatch direction (seed 4380) and compared 71 rows against the same-game tables and crosswalk. Of 36 unmatched appearances, 26 had offensive snaps and 10 had none. Of 35 statistics-only records, 29 had a snap position outside RB/WR/TE and six had a same-game name candidate with a crosswalk gap. Taysom Hill, for example, was a TE in the statistics and a QB in the snaps for 2018 Week 11. The stratified audit preserved the original keys and left unresolved outcomes unknown.
+
+\begin{table}[htb]
+\centering
+\caption{2023 coverage on assembled appearances. The percentage is eligible divided by assembled for each position.}
+\small
+\input{position_coverage.tex}
+\label{tab:coverage}
+\end{table}
+
+Coverage is lowest for tight ends. Among tight ends with measured prior usage, 229 of 281 low-usage cases score, compared with 49 of 49 high-usage cases. Low and high are below three and at least eight average carries plus targets, respectively. All 2,795 appearances with unknown recent PPR history are excluded. Appendix~\ref{app:tables} reports counts for both prior-production and usage bands, including unknown histories.
+
+\section{Discussion and limitations}
+Complete-history selection limits generalization to players with sparse records, especially tight ends. The study does not forecast availability: a player who is injured, inactive, or benched in the target week has no scored row, so the errors describe forecasts for players who did play. The last observed team differed from the target team on 19 holdout cases, and a quarterback change can make recent team rates less representative. Sack rate reflects quarterback decisions, opponents, and play selection as well as blocking, so it cannot isolate line quality. Timing checks enforce game order, while the original publication times of revised historical files are unknown.
+
+Boosted trees, run blocking, and an availability model remain untested.
+
+\section{Conclusion}
+On the frozen 2024--2025 sample, recent player statistics account for almost all the measured improvement over a three-game average. Team passing offers a marginal, descriptive further gain of 0.0033 PPR points, and the sack-rate proxy yields no overall benefit. These estimates describe the tested feature definitions and players who played with complete recent histories. They are not forecasts of availability.
+
+\section*{Reproducibility and AI-use disclosure}
+\input{code_access.tex} The archive provides the runnable project, dependency lock, source manifests, predictions, this paper's source and exporter, and the freeze record \texttt{outputs/analysis\_complete/freeze.json}, which fixes the splits, feature groups, and selected penalties before holdout acquisition. Its \texttt{REPRODUCE.md} and Appendix~\ref{app:checks} list the commands. Raw downloads are excluded. OpenAI Codex assisted with implementation, debugging, evidence checks, tables, figures, and paper and slide drafting. Anthropic Claude Code assisted with verification, disclosure editing, revision of the video script and slides, the scope statement, code-archive packaging, and an automated check that the abstract and results prose match the frozen tables. Corrections removed cross-project input reuse and stopped missing outcomes from being converted to zero. I ran the frozen holdout locally, traced McCaffrey's forecast history, recomputed Peterson's PPR score, checked the chronological split and freeze, and recalculated the pooled holdout MAEs from exported errors.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{fpp} R. J. Hyndman and G. Athanasopoulos. \textit{Forecasting: Principles and Practice}. 3rd ed. OTexts, 2021. \href{https://otexts.com/fpp3/tscv.html}{Time series cross-validation}.
+\bibitem{ridge} A. E. Hoerl and R. W. Kennard. Ridge regression: Biased estimation for nonorthogonal problems. \textit{Technometrics}, 12(1):55--67, 1970. \href{https://doi.org/10.1080/00401706.1970.10488634}{DOI}.
+\bibitem{nflwar} R. Yurko, S. Ventura, and M. Horowitz. nflWAR: A reproducible method for offensive player evaluation in football. \textit{Journal of Quantitative Analysis in Sports}, 15(3):163--183, 2019. \href{https://doi.org/10.1515/jqas-2018-0010}{DOI}.
+\bibitem{nflverse} nflverse. \href{https://github.com/nflverse/nflverse-data}{Data releases} and \href{https://nflreadr.nflverse.com/reference/load_player_stats.html}{weekly player statistics documentation}.
+\bibitem{snaps} nflverse. \href{https://nflreadr.nflverse.com/reference/load_snap_counts.html}{Pro Football Reference snap counts}.
+\bibitem{schedules} nflverse. \href{https://nflreadr.nflverse.com/reference/load_schedules.html}{NFL schedule documentation}.
+\bibitem{ids} DynastyProcess. \href{https://github.com/dynastyprocess/data}{Open-data repository and player ID crosswalk}.
+\bibitem{scoring} nflfastR. \href{https://github.com/nflverse/nflfastR/blob/master/R/calculate_stats.R}{Player-statistics calculation and fantasy scoring}.
+\bibitem{purdy} San Francisco 49ers. \href{https://www.49ers.com/team/players-roster/brock-purdy/logs/2023/reg/}{Brock Purdy 2023 regular-season game log}.
+\end{thebibliography}
+
+\appendix
+\section{Reproduction and worked checks}\label{app:checks}
+Use Python 3.12, uv, and the code archive. From the project root, run the following commands with network access for dependency setup and initial public-source acquisition.
+\begin{verbatim}
+uv sync --locked
+uv run python scripts/download_data.py
+uv run python scripts/run_checkpoint.py
+uv run python scripts/run_analysis.py --output-dir outputs/rebuilt
+uv run python scripts/run_analysis.py \
+  --output-dir outputs/rebuilt --final-test
+uv run pytest -q
+uv run python scripts/package_final.py
+uv run python scripts/export_final_paper.py --review
+\end{verbatim}
+The original manifests and freeze identify the input versions. A fresh public retrieval can differ if the sources have been revised. Outputs include shared player-week predictions, coverage, tuning, and scoring and alignment audits. Without new downloads, the last three commands run the tests, verify the code hashes in the freeze record, and rebuild this paper's tables and figure from the saved outputs (see \texttt{REPRODUCE.md}). The holdout audit verified 10,589 observed scores and 19,272 player-history references, with zero duplicate keys and zero current or future source-game timing violations.
+
+Adrian Peterson's 2018 Week 1 scoring check uses 96 rushing and 70 receiving yards, two receptions, one rushing touchdown, and one lost fumble: $(96+70)/10+2+6-2=22.6$ PPR points. The origin check for McCaffrey uses November 7, 2023 at 18:00 UTC, before the November 12 kickoff and after the three input games. The pooled absolute-error means of 4.84221 and 4.83891 for player-only and passing ridge imply a 0.00330-point gain.
+
+\clearpage
+\section{Detailed results}\label{app:tables}
+\begin{table}[h]
+\centering
+\caption{MAE (PPR points) by position and season on common keys. Recent is the three-game average. The remaining columns are ridge models.}
+\small
+\input{position_mae.tex}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{2023 scored / assembled appearances by position and prior-history band. Production is mean PPR and usage is mean carries plus targets, both over the prior three appearances.}
+\small
+\input{history_coverage.tex}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Paired validation MAE gains and 95\% percentile intervals in PPR points. Positive values favor the added group.}
+\small
+\input{interval_table.tex}
+\label{tab:intervals}
+\end{table}
+\end{document}

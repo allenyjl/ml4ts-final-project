@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "seasons": [
+    2024,
+    2025
+  ],
+  "files": [
+    {
+      "path": "player_stats/2024.parquet",
+      "source_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.parquet",
+      "acquisition": "public_download",
+      "retrieved_utc": "2026-11-28T01:31:11.061240+00:00",
+      "source_payload_sha256": "6e73068ad8084621812703f1e6c21ca4820ccd3a377cd05c06d24b6a2828f4d5",
+      "sha256": "83ca815c87c10c1b0917dae3712398198b21e111b8d6967438462e4961cce701",
+      "original_publication_utc": null,
+      "bytes": 883413
+    },
+    {
+      "path": "player_stats/2025.parquet",
+      "source_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.parquet",
+      "acquisition": "public_download",
+      "retrieved_utc": "2026-11-28T01:31:11.337424+00:00",
+      "source_payload_sha256": "a8a51187b4d0aedf0e3ff2b73bf6c6eb196a7d9d1374bed226be1264df1a67a3",
+      "sha256": "c5387e73dcec3f4cf9145101c2000f2302de5e2df7602ff947e1ba1482c2ec08",
+      "original_publication_utc": null,
+      "bytes": 889575
+    },
+    {
+      "path": "snap_counts/2024.parquet",
+      "source_url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2024.parquet",
+      "acquisition": "public_download",
+      "retrieved_utc": "2026-11-28T01:31:11.685463+00:00",
+      "source_payload_sha256": "9ec66a0c755939b329d4eba3f90e716bb874b5a6544f325ba220f003991ff99f",
+      "sha256": "3c75a51b468bed89913b64c0261985186cf4c579d9c2078d6d2503b755b67423",
+      "original_publication_utc": null,
+      "bytes": 244429
+    },
+    {
+      "path": "snap_counts/2025.parquet",
+      "source_url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2025.parquet",
+      "acquisition": "public_download",
+      "retrieved_utc": "2026-11-28T01:31:11.860624+00:00",
+      "source_payload_sha256": "47220218fecda7af7ee5b0272a8ecce7c1bfb1f4e1f0a2c8c90047571728ce20",
+      "sha256": "45615718bec7016737051e1ffff4470218cb12661351f40bb0da123f99aa8071",
+      "original_publication_utc": null,
+      "bytes": 244100
+    },
+    {
+      "path": "schedules/2024.parquet",
+      "source_url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
+      "acquisition": "public_download",
+      "retrieved_utc": "2026-11-28T01:31:12.086411+00:00",
+      "source_payload_sha256": "92037e72339e7d512ba446ac2b7e15dc337e458c6595472678b61958045ef341",
+      "sha256": "c37bbfb831a84b2ee7e16786f5003a786e58f223baf72841f012ec09b9d50145",
+      "original_publication_utc": null,
+      "bytes": 50275
+    },
+    {
+      "path": "schedules/2025.parquet",
+      "source_url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
+      "acquisition": "public_download",
+      "retrieved_utc": "2026-11-28T01:31:12.233474+00:00",
+      "source_payload_sha256": "92037e72339e7d512ba446ac2b7e15dc337e458c6595472678b61958045ef341",
+      "sha256": "bf2f42427e6bff2d5a33365f67d60e9e47999855a7996e149be4a8c3aa656de4",
+      "original_publication_utc": null,
+      "bytes": 51695
+    },
+    {
+      "path": "ff_playerids.parquet",
+      "source_url": "https://raw.githubusercontent.com/dynastyprocess/data/master/files/db_playerids.csv",
+      "acquisition": "public_download",
+      "retrieved_utc": "2026-11-28T01:31:12.458179+00:00",
+      "source_payload_sha256": "e511ecb282c1e5a42d27c4d4398c6be45355d8f4ea29371bf329283d668d3dcd",
+      "sha256": "29211619f5b20431f91358a20b659dc7250fff207cf610f1d5a551c9dc10f345",
+      "original_publication_utc": null,
+      "bytes": 134739
+    }
+  ],
+  "note": "Direct public-source acquisition for this project. Historical as-of publication vintage is unknown."
+}

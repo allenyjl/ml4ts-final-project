@@ -1,0 +1,7 @@
+season,position,snap_participant_rows,source_weekly_stat_rows,unmapped_snap_rows,unmatched_schedule_rows,assembled_rows,unmatched_stat_rows,source_stat_rows_outside_position_snap_universe,missing_target_rows,short_history_rows,invalid_recent_history_rows,eligible_rows,observed_zero_ppr_rows,first_game_date,last_game_date,duplicate_player_week_keys
+2024,RB,1666,1550,0,0,1666,167,57,167,414,219,994,168,2024-09-05,2025-01-05,0
+2024,TE,1722,1223,17,0,1705,474,12,474,399,596,633,271,2024-09-05,2025-01-05,0
+2024,WR,2796,2439,5,0,2791,338,4,338,708,459,1554,512,2024-09-05,2025-01-05,0
+2025,RB,1611,1584,7,0,1604,106,86,106,416,144,1017,206,2025-09-04,2026-01-04,0
+2025,TE,1708,1287,2,0,1706,426,21,426,410,577,651,258,2025-09-04,2026-01-04,0
+2025,WR,2796,2506,11,0,2785,289,21,289,708,429,1575,575,2025-09-04,2026-01-04,0

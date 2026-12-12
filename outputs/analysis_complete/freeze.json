@@ -1,0 +1,61 @@
+{
+  "training": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "validation": 2023,
+  "test": [
+    2024,
+    2025
+  ],
+  "training_n": 14666,
+  "validation_n": 3164,
+  "ridge_alphas": {
+    "ridge_player": 0.1,
+    "ridge_player_qb": 0.1,
+    "ridge_player_sack": 0.1,
+    "ridge_player_qb_sack": 0.1
+  },
+  "grid": [
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "groups": {
+    "ridge_player": [],
+    "ridge_player_qb": [
+      "qb_yards_per_attempt",
+      "qb_td_rate",
+      "qb_short_history",
+      "qb_missing"
+    ],
+    "ridge_player_sack": [
+      "sack_rate"
+    ],
+    "ridge_player_qb_sack": [
+      "qb_yards_per_attempt",
+      "qb_td_rate",
+      "qb_short_history",
+      "qb_missing",
+      "sack_rate"
+    ]
+  },
+  "seed": 4380,
+  "repetitions": 10000,
+  "fit": "2018\u20132022 fit retained; no 2023 refit, no holdout tuning",
+  "development_manifest_sha256": "fd345c8e95d737e35d44c3c6cf0518aa73edac47538f77d46b7ec0dd66a1dab8",
+  "validation_predictions_sha256": "8f2adf5ac0bf9d0f3287fa10bf6ab53c0e26e079b9eaaa28382e4308bfe9a438",
+  "code_sha256": {
+    "scripts/run_analysis.py": "d98c3f9de7c0ccd2f9146c4c1b3cbe246831569e2b1060fbc7a11eafb54b6ef4",
+    "src/checkpoint/analysis.py": "1f6bbeed006f145e4f0bd24c4f88f769608c2a143e216d436743f04edb9bae5a",
+    "src/checkpoint/data.py": "8ca7db3937595d2a3935686a3e29c90a9179f8e8736777bbdc8f4e182f5f7840",
+    "src/checkpoint/evaluate.py": "5b9c3e34c7e5f888684f5f28d2f4067e29e270dff82643bee5950359881b03b1",
+    "src/checkpoint/features.py": "353b6a2236bd9bac3a7725979929f759dc4f3f98344ade6d70aa95a4915386af",
+    "src/checkpoint/sources.py": "612508555e9014b4418ced0bfbd483917062018ec06b6c5a37a694bfb74a4ca8",
+    "uv.lock": "053c06cd18c5c96effd2fd61ecab1a5369305946a6380ccc80729f5f9c35e9ec"
+  }
+}

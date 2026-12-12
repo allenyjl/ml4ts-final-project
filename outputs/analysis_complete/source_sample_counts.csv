@@ -1,0 +1,5 @@
+direction,classification,sample_n
+missing_outcome,no_offensive_snaps_and_no_weekly_stat,10
+missing_outcome,offensive_snaps_but_no_weekly_stat,26
+stats_only,same_game_name_crosswalk_gap,6
+stats_only,snap_position_outside_scope,29

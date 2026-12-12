@@ -1,0 +1,4 @@
+player_id,season,week,passing_yards,passing_tds,passing_interceptions,rushing_yards,receiving_yards,rushing_tds,receiving_tds,special_teams_tds,passing_2pt_conversions,rushing_2pt_conversions,receiving_2pt_conversions,sack_fumbles_lost,rushing_fumbles_lost,receiving_fumbles_lost,receptions,fantasy_points_ppr,recomputed_ppr
+00-0030035,2024,1,0,0,0,0,49,0,0,0,0,0,0,0,0,0,3,7.9,7.9
+00-0036425,2024,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,6.0,6.0
+00-0034613,2024,1,0,0,0,0,18,0,0,0,0,0,0,0,0,1,2,1.8,1.8

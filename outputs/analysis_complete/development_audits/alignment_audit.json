@@ -1,0 +1,15 @@
+{
+  "eligible_rows": 17830,
+  "player_source_game_checks": 53490,
+  "current_or_future_source_violations": 0,
+  "duplicate_keys": 0,
+  "stale_team_cases_eligible": 52,
+  "qb_missing_eligible": 0,
+  "weekly_stat_rows_without_snap_match": 486,
+  "scoring_rows_checked": 30028,
+  "scoring_rows_uncheckable": 0,
+  "max_absolute_scoring_difference": 7.105427357601002e-15,
+  "actual_first_game": "2018-09-06",
+  "actual_last_game": "2024-01-07",
+  "reserved_test_loaded": false
+}

@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "matched_files": [
+    "coverage.csv",
+    "development_audits/alignment_audit.json",
+    "development_audits/ambiguous_ids.csv",
+    "development_audits/data_audit.csv",
+    "development_audits/missingness.csv",
+    "development_audits/sack_counts.csv",
+    "development_audits/sack_example.json",
+    "development_audits/scoring_audit.csv",
+    "development_audits/scoring_examples.csv",
+    "development_audits/unmapped_participation.csv",
+    "development_audits/unmatched_schedule.csv",
+    "development_audits/weekly_stats_without_snap_match.csv",
+    "freeze.json",
+    "source_sample.csv",
+    "source_sample_counts.csv",
+    "test_audits/alignment_audit.json",
+    "test_audits/ambiguous_ids.csv",
+    "test_audits/data_audit.csv",
+    "test_audits/missingness.csv",
+    "test_audits/sack_counts.csv",
+    "test_audits/scoring_audit.csv",
+    "test_audits/scoring_examples.csv",
+    "test_audits/unmapped_participation.csv",
+    "test_audits/unmatched_schedule.csv",
+    "test_audits/weekly_stats_without_snap_match.csv",
+    "test_metrics.csv",
+    "test_predictions.csv",
+    "test_source_manifest.json",
+    "validation_metrics.csv",
+    "validation_predictions.csv",
+    "validation_tuning.csv",
+    "validation_uncertainty.csv"
+  ],
+  "source_hashes_verified": {
+    "development": 19,
+    "holdout": 7
+  },
+  "holdout_cases": 6424
+}

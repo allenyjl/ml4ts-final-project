@@ -1,0 +1,25 @@
+position,band,assembled,scored,known_targets,dimension,fraction_scored
+RB,<5,326,302,302,recent_ppr,0.9263803680981595
+RB,5–<10,264,257,257,recent_ppr,0.9734848484848485
+RB,10+,393,393,393,recent_ppr,1.0
+RB,unknown history,647,0,485,recent_ppr,0.0
+TE,<5,293,243,243,recent_ppr,0.8293515358361775
+TE,5–<10,235,223,223,recent_ppr,0.948936170212766
+TE,10+,150,149,149,recent_ppr,0.9933333333333333
+TE,unknown history,963,0,571,recent_ppr,0.0
+WR,<5,618,562,562,recent_ppr,0.9093851132686084
+WR,5–<10,500,483,483,recent_ppr,0.966
+WR,10+,556,552,552,recent_ppr,0.9928057553956835
+WR,unknown history,1185,0,877,recent_ppr,0.0
+RB,<3,100,86,86,recent_opportunities,0.86
+RB,3–<8,284,271,271,recent_opportunities,0.954225352112676
+RB,8+,599,595,595,recent_opportunities,0.993322203672788
+RB,unknown history,647,0,485,recent_opportunities,0.0
+TE,<3,281,229,229,recent_opportunities,0.8149466192170819
+TE,3–<8,348,337,337,recent_opportunities,0.9683908045977011
+TE,8+,49,49,49,recent_opportunities,1.0
+TE,unknown history,963,0,571,recent_opportunities,0.0
+WR,<3,517,461,461,recent_opportunities,0.8916827852998066
+WR,3–<8,842,822,822,recent_opportunities,0.9762470308788599
+WR,8+,315,314,314,recent_opportunities,0.9968253968253968
+WR,unknown history,1185,0,877,recent_opportunities,0.0

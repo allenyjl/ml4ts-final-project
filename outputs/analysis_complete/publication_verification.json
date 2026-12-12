@@ -1,0 +1,7 @@
+{
+  "metric_groups_recomputed": 80,
+  "reported_maes_verified_in_pdf": 80,
+  "coverage_cells_verified": 24,
+  "interval_cells_verified": 9,
+  "test_scored": true
+}

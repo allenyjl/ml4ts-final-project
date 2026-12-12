@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.obsidian/
+data/raw/
+data/processed/
+outputs/reproduction/
+.cache/
+tmp/
+output/*.zip
+archive/
+
+data/analysis_test_raw/
